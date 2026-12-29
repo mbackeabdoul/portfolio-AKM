@@ -17,7 +17,7 @@ export async function POST(requete) {
       headers: entetes,
       body: JSON.stringify({ email: identifiants.email, motDePasse: identifiants.motDePasse }),
       cache: 'no-store',
-      signal: AbortSignal.timeout(10_000),
+      signal: AbortSignal.timeout(35_000),
     })
   } catch {
     return Response.json({ message: 'L’API ne répond pas' }, { status: 502 })

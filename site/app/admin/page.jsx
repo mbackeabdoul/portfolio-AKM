@@ -14,7 +14,7 @@ async function sessionValide() {
     const reponse = await fetch(`${ADRESSE_API}/authentification/moi`, {
       headers: { authorization: `Bearer ${jeton}` },
       cache: 'no-store',
-      signal: AbortSignal.timeout(5_000),
+      signal: AbortSignal.timeout(15_000),
     })
     return reponse.ok
   } catch {

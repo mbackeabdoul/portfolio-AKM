@@ -33,7 +33,7 @@ async function relayer(requete, { params }) {
       body: aUnCorps ? requete.body : undefined,
       duplex: 'half',
       cache: 'no-store',
-      signal: AbortSignal.timeout(15_000),
+      signal: AbortSignal.timeout(45_000),
     })
     return new Response(reponse.body, {
       status: reponse.status,
