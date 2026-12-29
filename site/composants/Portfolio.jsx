@@ -33,14 +33,6 @@ function listerCoordonnees(profil) {
   return coordonnees
 }
 
-const REPERES_TRAJECTOIRE = [
-  ['01', 'École coranique (Ndongo daara)', 'Patience, discipline et mémorisation rigoureuse : ne jamais lâcher avant de comprendre.'],
-  ['02', 'Sciences islamiques', 'Méthode d’analyse, sens du détail et structuration de la pensée.'],
-  ['03', 'Bakeli School · CP', 'Certificat Professionnel en développement web : premiers projets concrets.'],
-  ['04', 'Volkeno & Oukhiri Digital', 'Deux stages en entreprise et télétravail sur des applications réelles.'],
-  ['05', 'Sonatel Academy · P8', 'Formation intensive full stack web & mobile, architecture et travail d’équipe.'],
-]
-
 export default function Portfolio({ contenu }) {
   const { profil, projets, competences } = contenu
   const { scrollYProgress } = useScroll()
@@ -54,10 +46,10 @@ export default function Portfolio({ contenu }) {
       <Accueil profil={profil} />
 
       <section id="apropos">
-        <div className="deux deux-apropos">
-          <Apparition direction="gauche">
+        <div className="apropos-grille">
+          <Apparition direction="gauche" className="apropos-principal">
             <Titre morceaux={[['Curieux, patient, ', false], ['tenace.', true]]} />
-            {profil.aProposAccroche && <p className="accroche">{profil.aProposAccroche}</p>}
+            {profil.aProposAccroche && <p className="accroche apropos-accroche">{profil.aProposAccroche}</p>}
             <p className="apropos-texte">{profil.aPropos}</p>
             <motion.p
               className="apropos-signature"
@@ -68,55 +60,33 @@ export default function Portfolio({ contenu }) {
             >
               — {profil.nom}
             </motion.p>
-            <div className="chiffres">
+          </Apparition>
+
+          <Apparition direction="droite" delay={0.15} className="apropos-cote">
+            {photoPersonnelle && <PhotoParallaxe src={photoPersonnelle} alt={`Portrait de ${profil.nom}`} />}
+            <div className="chiffres-colonne">
               {[
-                [projets.length, 'projets'],
-                [profil.stages, 'stages'],
-                [profil.formations, 'formations'],
-              ].map(([valeur, libelle], rang) => (
-                <motion.p
+                [projets.length, 'projets réalisés', 'Web, mobile & APIs en production'],
+                [profil.stages, 'stages en entreprise', 'Volkeno & Oukhiri Digital'],
+                [profil.formations, 'étapes clés', 'Bakeli (CP), stages & Sonatel Academy P8'],
+              ].map(([valeur, libelle, precision], rang) => (
+                <motion.div
                   key={libelle}
-                  className="chiffre-carte"
+                  className="chiffre-ligne"
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  whileHover={{ y: -5, scale: 1.04 }}
-                  viewport={{ once: true, amount: 0.5 }}
-                  transition={{ duration: 0.5, delay: 0.15 + rang * 0.1 }}
+                  whileHover={{ x: 6 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: 0.5, delay: 0.1 + rang * 0.1, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <Compteur valeur={valeur} />
-                  <span>{libelle}</span>
-                </motion.p>
+                  <div>
+                    <strong>{libelle}</strong>
+                    <span>{precision}</span>
+                  </div>
+                </motion.div>
               ))}
             </div>
-          </Apparition>
-          <Apparition direction="droite" delay={0.18}>
-            {photoPersonnelle ? (
-              <PhotoParallaxe src={photoPersonnelle} alt={`Portrait de ${profil.nom}`} />
-            ) : (
-              <aside className="carte-trajectoire" aria-label="Trajectoire du daara au code">
-                <div className="trajectoire-entete">
-                  <span className="trajectoire-surtitre">Ce qui me différencie</span>
-                  <h3>Du daara <em>au code.</em></h3>
-                </div>
-                <ol className="trajectoire-liste">
-                  {REPERES_TRAJECTOIRE.map(([num, titre, detail], rang) => (
-                    <motion.li
-                      key={num}
-                      initial={{ opacity: 0, x: 24 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true, amount: 0.4 }}
-                      transition={{ duration: 0.45, delay: rang * 0.09, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      <span className="trajectoire-num">{num}</span>
-                      <div>
-                        <b>{titre}</b>
-                        <p>{detail}</p>
-                      </div>
-                    </motion.li>
-                  ))}
-                </ol>
-              </aside>
-            )}
           </Apparition>
         </div>
       </section>
