@@ -1,0 +1,13 @@
+# Base de données MongoDB pour le développement : docker compose up -d
+services:
+  mongo-portfolio:
+    image: mongo:7
+    container_name: mongo-portfolio
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - donnees-mongo:/data/db
+
+volumes:
+  donnees-mongo:

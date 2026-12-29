@@ -1,0 +1,338 @@
+{
+  "profil": {
+    "nom": "Abdoul Khoudoss Mbacké",
+    "etiquette": "Développeur web & mobile · Sonatel Academy P8",
+    "titre": [
+      "Je n’ai pas",
+      "suivi le chemin",
+      "habituel."
+    ],
+    "accroche": "J’ai appris la **patience** au daara. J’en ai fait ma méthode : comprendre un problème à fond, puis construire **l’application web ou mobile** qui le règle.",
+    "mantra": [
+      "Apprendre.",
+      "Comprendre.",
+      "Construire."
+    ],
+    "aProposAccroche": "Je ne me contente pas d’un code qui marche : je veux savoir pourquoi il marche.",
+    "aPropos": "Je suis Abdoul Khoudoss Mbacké, développeur full stack web et mobile à Dakar. Avant de rencontrer le développement en 2024, j’ai étudié les sciences islamiques. Je développe des applications complètes : l’interface, les API et la base de données. J’ai déjà travaillé en équipe et en télétravail pendant deux stages, et je cherche un poste de développeur full stack.",
+    "stages": 2,
+    "formations": 3,
+    "contactTexte": "Un projet, un stage ou un poste de développeur full stack : écrivez-moi.",
+    "email": "khoudossmbacke18@gmail.com",
+    "telephone": "78 54 39 090",
+    "github": "https://github.com/mbackeabdoul",
+    "linkedin": "https://www.linkedin.com/in/abdou-khoudoss-mbacke-bb7746185",
+    "cv": "/cv.pdf",
+    "photoPortrait": "",
+    "photoBureau": ""
+  },
+  "projets": [
+    {
+      "nom": "Tingma",
+      "groupe": "Sonatel Academy",
+      "type": "Application de transfert d’argent",
+      "resume": "Une application pour envoyer et recevoir de l’argent depuis son téléphone, à la manière d’un portefeuille mobile.",
+      "points": [
+        "Comptes utilisateurs, dépôts, transferts et historique des opérations.",
+        "Envoi d’argent en scannant un QR code.",
+        "Listes paginées avec recherche et filtres pour retrouver une opération."
+      ],
+      "technos": [
+        "Laravel",
+        "Inertia",
+        "Vue.js",
+        "MySQL"
+      ],
+      "image": "",
+      "lien": "",
+      "code": "",
+      "animation": "transfert",
+      "vedette": true,
+      "publie": true
+    },
+    {
+      "nom": "CampusRoom",
+      "groupe": "Sonatel Academy",
+      "type": "Réservation de salles",
+      "resume": "Une application pour réserver des salles en respectant des règles précises, de la date de réservation à sa durée.",
+      "points": [
+        "Règles métier : réservation à une date à venir, 4 heures au maximum.",
+        "Architecture en couches (Repository, Service, Facade) pour séparer la logique du reste du code.",
+        "Conteneurisé avec Docker, testé automatiquement avec GitLab CI, photos des salles sur MinIO."
+      ],
+      "technos": [
+        "Laravel",
+        "Docker",
+        "PostgreSQL",
+        "MySQL",
+        "GitLab CI"
+      ],
+      "image": "",
+      "lien": "",
+      "code": "",
+      "animation": "",
+      "vedette": false,
+      "publie": true
+    },
+    {
+      "nom": "Kaay Jang",
+      "groupe": "Sonatel Academy",
+      "type": "Plateforme de cours en ligne · front-end et back-end",
+      "resume": "Une plateforme où l’on publie des cours et où les élèves les suivent, y compris en direct.",
+      "points": [
+        "Back-end : authentification, rôles, inscriptions et progression des élèves.",
+        "Modules et leçons avec pagination, plus les cours en direct avec LiveKit.",
+        "Interface React branchée à l’API, organisée par fonctionnalités pour rester claire et évolutive."
+      ],
+      "technos": [
+        "React",
+        "Node.js",
+        "Express",
+        "LiveKit"
+      ],
+      "image": "",
+      "lien": "",
+      "code": "",
+      "animation": "",
+      "vedette": false,
+      "publie": true
+    },
+    {
+      "nom": "Teranga Market",
+      "groupe": "Sonatel Academy",
+      "type": "Site de vente en ligne",
+      "resume": "Une boutique en ligne pour parcourir un catalogue et trouver vite le bon produit.",
+      "points": [
+        "Recherche, filtres et tri du catalogue.",
+        "Affichage du prix effectif et du niveau de stock.",
+        "Interface découpée en composants Vue.js réutilisables."
+      ],
+      "technos": [
+        "Laravel",
+        "Vue.js",
+        "MySQL",
+        "Docker"
+      ],
+      "image": "",
+      "lien": "",
+      "code": "",
+      "animation": "",
+      "vedette": false,
+      "publie": true
+    },
+    {
+      "nom": "e-Sénégal",
+      "groupe": "Sonatel Academy",
+      "type": "Portail de démarches administratives · projet d’équipe",
+      "resume": "Un portail pour effectuer des démarches administratives en ligne, construit en équipe.",
+      "points": [
+        "J’ai réalisé le module « documents perdus et déclarations de pertes ».",
+        "Respect des patterns de conception du projet : Builder, Strategy, Adapter et Facade.",
+        "Prise en compte de la sécurité dans le module."
+      ],
+      "technos": [
+        "Laravel"
+      ],
+      "image": "",
+      "lien": "",
+      "code": "",
+      "animation": "",
+      "vedette": false,
+      "publie": true
+    },
+    {
+      "nom": "ClickDroit",
+      "groupe": "Stages",
+      "type": "Création d’entreprise en ligne · Oukhiri Digital",
+      "resume": "Une plateforme pour créer son entreprise entièrement en ligne. Stage réalisé en télétravail.",
+      "points": [
+        "Tableau de bord client : création d’entreprise guidée en 6 étapes.",
+        "Tableau de bord administrateur avec filtres, recherche et pagination.",
+        "Authentification et routes protégées."
+      ],
+      "technos": [
+        "React",
+        "Node.js"
+      ],
+      "image": "",
+      "lien": "",
+      "code": "",
+      "animation": "",
+      "vedette": false,
+      "publie": true
+    },
+    {
+      "nom": "Nu Dem",
+      "groupe": "Stages",
+      "type": "Réservation de billets d’avion · Volkeno",
+      "resume": "Une application pour chercher un vol et réserver son billet d’avion en ligne.",
+      "points": [
+        "Recherche et réservation de vols avec l’API Amadeus.",
+        "Billet généré en PDF.",
+        "Paiement sécurisé."
+      ],
+      "technos": [
+        "React",
+        "Node.js"
+      ],
+      "image": "",
+      "lien": "",
+      "code": "",
+      "animation": "",
+      "vedette": false,
+      "publie": true
+    },
+    {
+      "nom": "ClothStore",
+      "groupe": "Stages",
+      "type": "Boutique en ligne · Volkeno",
+      "resume": "Une boutique de vêtements en ligne avec un parcours d’achat complet, du panier au paiement.",
+      "points": [
+        "Panier et paiement en ligne.",
+        "Stocks mis à jour en temps réel."
+      ],
+      "technos": [
+        "Next.js",
+        "Node.js",
+        "Express"
+      ],
+      "image": "",
+      "lien": "",
+      "code": "",
+      "animation": "",
+      "vedette": false,
+      "publie": true
+    },
+    {
+      "nom": "Easy Portfolio",
+      "groupe": "Stages",
+      "type": "Générateur de portfolios · Volkeno",
+      "resume": "Un outil qui crée un portfolio web à partir d’un modèle, sans avoir à le coder.",
+      "points": [
+        "Portfolios générés à partir de modèles responsive.",
+        "Un rendu adapté au téléphone comme à l’ordinateur."
+      ],
+      "technos": [
+        "Laravel",
+        "React"
+      ],
+      "image": "",
+      "lien": "",
+      "code": "",
+      "animation": "",
+      "vedette": false,
+      "publie": true
+    },
+    {
+      "nom": "Djokkale",
+      "groupe": "Autres",
+      "type": "Mise en relation autour de projets sociaux",
+      "resume": "Une application qui réunit des personnes autour de projets sociaux.",
+      "points": [
+        "Authentification et mise en relation des utilisateurs.",
+        "Messagerie en temps réel."
+      ],
+      "technos": [
+        "React",
+        "Node.js",
+        "MongoDB"
+      ],
+      "image": "",
+      "lien": "",
+      "code": "",
+      "animation": "",
+      "vedette": false,
+      "publie": true
+    }
+  ],
+  "competences": [
+    {
+      "categorie": "Front-end",
+      "technos": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Vue.js",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "categorie": "Back-end et données",
+      "technos": [
+        "Node.js",
+        "Express",
+        "Laravel",
+        "PHP",
+        "API REST",
+        "JWT",
+        "MySQL",
+        "PostgreSQL",
+        "MongoDB"
+      ]
+    },
+    {
+      "categorie": "Mobile",
+      "technos": [
+        "Flutter",
+        "Dart"
+      ]
+    },
+    {
+      "categorie": "Bonnes pratiques",
+      "technos": [
+        "Architecture en couches",
+        "Tests",
+        "GitLab CI",
+        "Documentation"
+      ]
+    },
+    {
+      "categorie": "Outils",
+      "technos": [
+        "Git",
+        "GitHub",
+        "Docker"
+      ]
+    }
+  ],
+  "parcours": [
+    {
+      "date": "Les débuts",
+      "titre": "Le daara",
+      "texte": "La patience et la discipline : répéter jusqu’à comprendre."
+    },
+    {
+      "date": "Avant 2024",
+      "titre": "Sciences islamiques",
+      "texte": "Des études en sciences islamiques, avant ma rencontre avec le développement."
+    },
+    {
+      "date": "2024 – 2025",
+      "titre": "Bakeli School of Technology",
+      "texte": "Ma rencontre avec le développement : certification en développement web."
+    },
+    {
+      "date": "Mars – juin 2025",
+      "titre": "Volkeno · stage",
+      "texte": "Trois applications : boutique en ligne, billets d’avion et générateur de portfolios."
+    },
+    {
+      "date": "Juin – sept. 2025",
+      "titre": "Oukhiri Digital · stage",
+      "texte": "ClickDroit : tableaux de bord et authentification."
+    },
+    {
+      "date": "2025",
+      "titre": "Elements of AI",
+      "texte": "Cours en ligne de l’Université d’Helsinki."
+    },
+    {
+      "date": "2026",
+      "titre": "Sonatel Academy · P8",
+      "texte": "Formation en développement web et mobile, tout juste terminée."
+    }
+  ]
+}
