@@ -22,7 +22,7 @@ export default function Accueil({ profil }) {
         <div className="hero-texte">
           <motion.p className="nom" initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}>{profil.nom}</motion.p>
           <motion.p className="etiquette" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 }}>
-            <span className="point-dispo" aria-hidden="true" /> {profil.etiquette}
+            {profil.etiquette}
           </motion.p>
           <h1>
             {(profil.titre ?? []).map((ligne, rang) => (

@@ -4,7 +4,7 @@ import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'motion/react'
 
 // Photo qui glisse doucement dans son cadre quand on fait défiler la page
-function PhotoParallaxe({ src, alt, badge }) {
+function PhotoParallaxe({ src, alt }) {
   const cadre = useRef(null)
   const { scrollYProgress } = useScroll({ target: cadre, offset: ['start end', 'end start'] })
   const decalage = useTransform(scrollYProgress, [0, 1], ['-12%', '12%'])
@@ -14,16 +14,6 @@ function PhotoParallaxe({ src, alt, badge }) {
       <div className="cadre-photo" ref={cadre}>
         <motion.img src={src} alt={alt} loading="lazy" style={{ y: decalage, scale: zoom }} />
       </div>
-      {badge && (
-        <motion.div
-          className="badge-flottant"
-          animate={{ y: [0, -6, 0] }}
-          transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          <span className="point-dispo" aria-hidden="true" />
-          {badge}
-        </motion.div>
-      )}
     </motion.div>
   )
 }

@@ -13,8 +13,8 @@
       "Comprendre.",
       "Construire."
     ],
-    "aProposAccroche": "Je ne me contente pas d’un code qui fonctionne : je conçois des architectures claires, testées et faites pour durer.",
-    "aPropos": "Je suis Abdoul Khoudoss Mbacké, développeur full stack web et mobile basé à Dakar. Formé d’abord aux sciences islamiques puis au génie logiciel, j’aborde chaque projet avec rigueur et méthode : de la modélisation UML à l’interface utilisateur, des API sécurisées aux pipelines CI/CD et workflows agentiques. Habitué au travail en équipe comme en télétravail à travers mes stages, je construis des applications fiables prêtes pour la production.",
+    "aProposAccroche": "La rigueur apprise au daara, appliquée à chaque ligne de code.",
+    "aPropos": "Je suis Abdoul Khoudoss Mbacké, développeur full stack web et mobile à Dakar. Mon parcours sort des sentiers classiques : j’ai grandi à l’école coranique (ndongo daara) puis étudié les sciences islamiques, avant de me former à Bakeli School of Technology (CP), d’effectuer deux stages en entreprise (Volkeno et Oukhiri Digital), puis d’intégrer la Sonatel Academy (P8). Cette trajectoire m’a appris la discipline, la persévérance et le soin dans la conception — de la modélisation UML jusqu’au déploiement.",
     "stages": 2,
     "formations": 3,
     "contactTexte": "Un projet, un stage ou un poste de développeur full stack : écrivez-moi.",
@@ -260,7 +260,7 @@
       ]
     },
     {
-      "categorie": "Back-end & Données",
+      "categorie": "Back-end",
       "technos": [
         "Node.js",
         "NestJS",
@@ -268,7 +268,12 @@
         "Laravel",
         "PHP",
         "API REST",
-        "JWT",
+        "JWT"
+      ]
+    },
+    {
+      "categorie": "Bases de données",
+      "technos": [
         "MySQL",
         "PostgreSQL",
         "MongoDB"
@@ -278,43 +283,28 @@
       "categorie": "Mobile",
       "technos": [
         "Flutter",
-        "Dart",
-        "Design Responsive",
-        "Applications cross-platform"
-      ]
-    },
-    {
-      "categorie": "DevOps & CI/CD",
-      "technos": [
-        "CI/CD",
-        "GitHub Actions",
-        "GitLab CI",
-        "Docker",
-        "Docker Compose",
-        "Git",
-        "GitHub",
-        "Déploiement Cloud"
-      ]
-    },
-    {
-      "categorie": "IA & Développement agentique",
-      "technos": [
-        "Développement agentique",
-        "Workflows multi-agents",
-        "Prompt Engineering",
-        "Intégration LLM & APIs IA",
-        "Automatisation IA"
+        "Dart"
       ]
     },
     {
       "categorie": "Architecture & Modélisation",
       "technos": [
         "Modélisation UML",
-        "Merise (MCD / MLD)",
-        "Design Patterns",
         "Architecture en couches",
-        "Tests automatisés",
-        "Documentation technique"
+        "Design Patterns",
+        "Tests",
+        "Documentation"
+      ]
+    },
+    {
+      "categorie": "DevOps & IA",
+      "technos": [
+        "CI/CD",
+        "GitLab CI",
+        "Docker",
+        "Git",
+        "GitHub",
+        "Développement agentique"
       ]
     }
   ],

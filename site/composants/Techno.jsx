@@ -11,11 +11,7 @@ function Techno({ nom, petite }) {
   const classes = ['puce', petite ? 'petite' : '', !logo ? 'sans-logo' : ''].filter(Boolean).join(' ')
   return (
     <motion.span className={classes} variants={apparition} whileHover={{ y: -4, scale: 1.06 }} transition={{ type: 'spring', stiffness: 420, damping: 18 }}>
-      {logo ? (
-        <i aria-hidden="true" style={{ background: logo[1], maskImage: `url(/tech/${logo[0]}.svg)`, WebkitMaskImage: `url(/tech/${logo[0]}.svg)` }} />
-      ) : (
-        <span className="puce-point" aria-hidden="true" />
-      )}
+      {logo && <i aria-hidden="true" style={{ background: logo[1], maskImage: `url(/tech/${logo[0]}.svg)`, WebkitMaskImage: `url(/tech/${logo[0]}.svg)` }} />}
       {nom}
     </motion.span>
   )
