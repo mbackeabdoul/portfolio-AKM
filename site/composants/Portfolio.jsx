@@ -46,17 +46,43 @@ export default function Portfolio({ contenu }) {
       <Accueil profil={profil} />
 
       <section id="apropos">
-        <div className="deux">
-          <Apparition direction="gauche"><PhotoParallaxe src={photoBureau} alt="Un ordinateur portable sur un bureau" /></Apparition>
-          <Apparition direction="droite" delay={0.15}>
+        <div className="deux deux-apropos">
+          <Apparition direction="gauche">
             <Titre morceaux={[['Curieux, patient, ', false], ['tenace.', true]]} />
             {profil.aProposAccroche && <p className="accroche">{profil.aProposAccroche}</p>}
             <p className="apropos-texte">{profil.aPropos}</p>
+            <motion.p
+              className="apropos-signature"
+              initial={{ opacity: 0, x: -24, rotate: -2 }}
+              whileInView={{ opacity: 1, x: 0, rotate: -1 }}
+              viewport={{ once: true, amount: 0.6 }}
+              transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            >
+              — {profil.nom}
+            </motion.p>
             <div className="chiffres">
-              <p><Compteur valeur={projets.length} />projets</p>
-              <p><Compteur valeur={profil.stages} />stages</p>
-              <p><Compteur valeur={profil.formations} />formations</p>
+              {[
+                [projets.length, 'projets'],
+                [profil.stages, 'stages'],
+                [profil.formations, 'formations'],
+              ].map(([valeur, libelle], rang) => (
+                <motion.p
+                  key={libelle}
+                  className="chiffre-carte"
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  whileHover={{ y: -5, scale: 1.04 }}
+                  viewport={{ once: true, amount: 0.5 }}
+                  transition={{ duration: 0.5, delay: 0.15 + rang * 0.1 }}
+                >
+                  <Compteur valeur={valeur} />
+                  <span>{libelle}</span>
+                </motion.p>
+              ))}
             </div>
+          </Apparition>
+          <Apparition direction="droite" delay={0.18}>
+            <PhotoParallaxe src={photoBureau} alt="Espace de travail de développement" badge="Dakar · Disponible Full Stack" />
           </Apparition>
         </div>
       </section>

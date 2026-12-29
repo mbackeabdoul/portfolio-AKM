@@ -10,7 +10,7 @@ function Techno({ nom, petite }) {
   const logo = logos[nom]
   const classes = ['puce', petite ? 'petite' : '', !logo ? 'sans-logo' : ''].filter(Boolean).join(' ')
   return (
-    <motion.span className={classes} variants={apparition} whileHover={{ y: -2 }}>
+    <motion.span className={classes} variants={apparition} whileHover={{ y: -4, scale: 1.06 }} transition={{ type: 'spring', stiffness: 420, damping: 18 }}>
       {logo ? (
         <i aria-hidden="true" style={{ background: logo[1], maskImage: `url(/tech/${logo[0]}.svg)`, WebkitMaskImage: `url(/tech/${logo[0]}.svg)` }} />
       ) : (

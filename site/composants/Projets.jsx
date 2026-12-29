@@ -75,8 +75,8 @@ export default function Projets({ projets }) {
             const styleGroupe = STYLES_GROUPES[(indexGroupe >= 0 ? indexGroupe : 0) % STYLES_GROUPES.length]
             return (
               <motion.div layout key={projet._id ?? projet.nom} className={projet.vedette ? 'large' : ''}
-                initial={{ opacity: 0, scale: 0.9, y: 30 }} whileInView={{ opacity: 1, scale: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.4, delay: (rang % 3) * 0.12, layout: { duration: 0.4, delay: 0 } }}>
+                initial={{ opacity: 0, scale: 0.92, y: 36 }} whileInView={{ opacity: 1, scale: 1, y: 0 }} whileHover={{ y: -8 }} viewport={{ once: true, amount: 0.12 }} exit={{ opacity: 0, scale: 0.92 }}
+                transition={{ duration: 0.45, delay: (rang % 3) * 0.1, ease: [0.22, 1, 0.36, 1], layout: { duration: 0.4, delay: 0 } }}>
                 <Carte
                   projet={projet}
                   numero={String(projets.indexOf(projet) + 1).padStart(2, '0')}
