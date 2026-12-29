@@ -39,7 +39,7 @@
 .admin-case input { width: 18px; height: 18px; accent-color: var(--accent); }
 .admin-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .admin-televersement { display: grid; gap: 10px; }
-.admin-apercu { max-width: 280px; max-height: 180px; object-fit: cover; border: 1px solid var(--trait); border-radius: 12px; }
+.admin-apercu { width: auto; height: auto; max-width: 280px; max-height: 180px; object-fit: cover; border: 1px solid var(--trait); border-radius: 12px; }
 
 .admin-liste, .admin-messages { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .admin-liste li { display: flex; align-items: center; gap: 16px; padding: 14px 18px; background: var(--carte); border: 1px solid var(--trait); border-radius: 16px; }

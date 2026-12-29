@@ -3,11 +3,12 @@ import { optimiser } from '../bibliotheque/images'
 
 // Haut de la carte : capture si elle existe, animation de transfert si choisie, sinon bandeau avec le numéro
 export default function Visuel({ projet, numero, styleGroupe }) {
+  const groupe = projet.groupe?.trim()
   if (projet.image) {
     return (
       <div className="visuel capture">
         <img src={optimiser(projet.image, 900)} alt={`Capture du projet ${projet.nom}`} loading="lazy" />
-        <span className="pastille">{projet.groupe}</span>
+        {groupe && <span className="pastille">{groupe}</span>}
       </div>
     )
   }
@@ -15,14 +16,14 @@ export default function Visuel({ projet, numero, styleGroupe }) {
     return (
       <div className="visuel sombre">
         <Transfert />
-        <span className="pastille">{projet.groupe}</span>
+        {groupe && <span className="pastille">{groupe}</span>}
       </div>
     )
   }
   return (
     <div className={'visuel vignette ' + styleGroupe} aria-hidden="true">
       <span className="numero">{numero}</span>
-      <span className="pastille">{projet.groupe}</span>
+      {groupe && <span className="pastille">{groupe}</span>}
     </div>
   )
 }

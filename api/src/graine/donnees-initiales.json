@@ -260,9 +260,10 @@
       ]
     },
     {
-      "categorie": "Back-end et données",
+      "categorie": "Back-end & Données",
       "technos": [
         "Node.js",
+        "NestJS",
         "Express",
         "Laravel",
         "PHP",
@@ -277,24 +278,43 @@
       "categorie": "Mobile",
       "technos": [
         "Flutter",
-        "Dart"
+        "Dart",
+        "Design Responsive",
+        "Applications cross-platform"
       ]
     },
     {
-      "categorie": "Bonnes pratiques",
+      "categorie": "DevOps & CI/CD",
       "technos": [
-        "Architecture en couches",
-        "Tests",
+        "CI/CD",
+        "GitHub Actions",
         "GitLab CI",
-        "Documentation"
-      ]
-    },
-    {
-      "categorie": "Outils",
-      "technos": [
+        "Docker",
+        "Docker Compose",
         "Git",
         "GitHub",
-        "Docker"
+        "Déploiement Cloud"
+      ]
+    },
+    {
+      "categorie": "IA & Développement agentique",
+      "technos": [
+        "Développement agentique",
+        "Workflows multi-agents",
+        "Prompt Engineering",
+        "Intégration LLM & APIs IA",
+        "Automatisation IA"
+      ]
+    },
+    {
+      "categorie": "Architecture & Modélisation",
+      "technos": [
+        "Modélisation UML",
+        "Merise (MCD / MLD)",
+        "Design Patterns",
+        "Architecture en couches",
+        "Tests automatisés",
+        "Documentation technique"
       ]
     }
   ],

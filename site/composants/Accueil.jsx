@@ -39,7 +39,7 @@ export default function Accueil({ profil }) {
           </motion.p>
           <div className="boutons">
             <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.96 }} className="bouton plein" href="#projets">Découvrir mes projets →</motion.a>
-            <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.96 }} className="bouton" href="#apropos">Comprendre mon parcours ▶</motion.a>
+            <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.96 }} className="bouton" href="#apropos">À propos de moi ↓</motion.a>
           </div>
         </div>
 

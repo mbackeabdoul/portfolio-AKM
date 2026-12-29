@@ -11,15 +11,19 @@ export default function Navigation({ cv }) {
 
   // Reprend le thème choisi lors d'une visite précédente
   useEffect(() => {
-    const themeEnregistre = localStorage.getItem('theme')
-    if (themeEnregistre) setTheme(themeEnregistre)
+    try {
+      const themeEnregistre = localStorage.getItem('theme')
+      if (themeEnregistre === 'clair' || themeEnregistre === 'sombre') setTheme(themeEnregistre)
+    } catch {}
   }, [])
 
   function changerTheme() {
     const themeSuivant = theme === 'sombre' ? 'clair' : 'sombre'
     setTheme(themeSuivant)
     document.documentElement.dataset.theme = themeSuivant
-    localStorage.setItem('theme', themeSuivant)
+    try {
+      localStorage.setItem('theme', themeSuivant)
+    } catch {}
   }
 
   // Repère la section visible pour souligner son lien dans le menu
@@ -37,7 +41,7 @@ export default function Navigation({ cv }) {
 
   return (
     <nav>
-      <span className="logo">AKM<b>&gt;_</b></span>
+      <a className="logo" href="#accueil" aria-label="Retour à l'accueil">AKM<b>&gt;_</b></a>
       <div className={'liens' + (menuOuvert ? ' ouvert' : '')}>
         {liens.map(([id, nom]) => (
           <a key={id} href={'#' + id} onClick={() => setMenuOuvert(false)} aria-current={sectionActive === id ? 'true' : undefined}>
@@ -46,9 +50,24 @@ export default function Navigation({ cv }) {
           </a>
         ))}
       </div>
-      {cv && <a className="pilule cv" href={cv} download="CV-Abdoul-Khoudoss-Mbacke.pdf">Télécharger CV ↓</a>}
-      <button className="pilule" onClick={changerTheme}>{theme === 'sombre' ? '☀ Clair' : '☾ Sombre'}</button>
-      <button className="pilule burger" aria-expanded={menuOuvert} aria-label="Ouvrir le menu" onClick={() => setMenuOuvert(!menuOuvert)}>
+      {cv && (
+        <a
+          className="pilule cv"
+          href={cv}
+          download="CV-Abdoul-Khoudoss-Mbacke.pdf"
+          {...(cv.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        >
+          Télécharger CV ↓
+        </a>
+      )}
+      <button type="button" className="pilule" onClick={changerTheme}>{theme === 'sombre' ? '☀ Clair' : '☾ Sombre'}</button>
+      <button
+        type="button"
+        className="pilule burger"
+        aria-expanded={menuOuvert}
+        aria-label={menuOuvert ? 'Fermer le menu' : 'Ouvrir le menu'}
+        onClick={() => setMenuOuvert(!menuOuvert)}
+      >
         {menuOuvert ? '✕' : '☰'}
       </button>
     </nav>
