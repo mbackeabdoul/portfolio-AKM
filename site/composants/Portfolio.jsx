@@ -68,7 +68,7 @@ export default function Portfolio({ contenu }) {
               {[
                 [projets.length, 'projets réalisés', 'Web, mobile & APIs en production'],
                 [profil.stages, 'stages en entreprise', 'Volkeno & Oukhiri Digital'],
-                [profil.formations, 'étapes clés', 'Bakeli (CP), stages & Sonatel Academy P8'],
+                [profil.formations, 'étapes clés', 'Certifié Bakeli, stages & Sonatel Academy P8'],
               ].map(([valeur, libelle, precision], rang) => (
                 <motion.div
                   key={libelle}
