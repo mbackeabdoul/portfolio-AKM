@@ -80,8 +80,9 @@ Après chaque enregistrement, le site se met à jour tout de suite.
 - **L'API doit rester privée** : seul le site doit pouvoir l'appeler. En production, ne l'expose pas publiquement (réseau privé, ou pare-feu qui n'autorise que le serveur du site).
 - Ne publie jamais `backend/.env` (il est dans `.gitignore`).
 
-## Mise en ligne (idée)
+## Mise en ligne
 
 - MongoDB : MongoDB Atlas (gratuit) → colle son adresse dans `MONGODB_URI`.
-- API : Render, Railway ou un VPS (`npm run build` puis `npm run start:prod`).
-- Site : Vercel ou le même serveur (`npm run build` puis `npm run start`), avec `API_URL` et `SECRET_REVALIDATION`. Dans l'API, `SITE_URL` = l'adresse publique du site.
+- API : Render (`render.yaml`, `npm ci && npm run build` puis `npm run start:prod`).
+- Site : Netlify (`netlify.toml` + `@netlify/plugin-nextjs`), avec `API_URL`, `SECRET_REVALIDATION` et `SECRET_BFF` (recommandé). Dans l'API, `SITE_URL` = l'adresse publique du site.
+- Détails complets dans `context/DEPLOIEMENT.md`.

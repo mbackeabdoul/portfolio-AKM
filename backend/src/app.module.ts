@@ -2,7 +2,10 @@ import { Module } from '@nestjs/common'
 import { ConfigModule, ConfigService } from '@nestjs/config'
 import { MongooseModule } from '@nestjs/mongoose'
 import { APP_GUARD } from '@nestjs/core'
-import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler'
+import { ThrottlerModule } from '@nestjs/throttler'
+import { GardeBff } from './commun/garde-bff'
+import { GardeDebit } from './commun/garde-debit'
+import { SanteControleur } from './commun/sante.controleur'
 import { AuthentificationModule } from './authentification/authentification.module'
 import { RevalidationModule } from './revalidation/revalidation.module'
 import { ProfilModule } from './profil/profil.module'
@@ -32,6 +35,10 @@ import { ContenuModule } from './contenu/contenu.module'
     TeleversementModule,
     ContenuModule,
   ],
-  providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
+  controllers: [SanteControleur],
+  providers: [
+    { provide: APP_GUARD, useClass: GardeBff },
+    { provide: APP_GUARD, useClass: GardeDebit },
+  ],
 })
 export class AppModule {}

@@ -12,7 +12,10 @@ export class GardeJwt implements CanActivate {
     const [type, jeton] = (requete.headers.authorization ?? '').split(' ')
     if (type !== 'Bearer' || !jeton) throw new UnauthorizedException('Connexion requise')
     try {
-      await this.jwtService.verifyAsync(jeton)
+      const contenu = await this.jwtService.verifyAsync<{ sub?: string }>(jeton, { algorithms: ['HS256'] })
+      if (contenu?.sub !== 'administrateur') {
+        throw new UnauthorizedException('Session expirée ou invalide')
+      }
       return true
     } catch {
       throw new UnauthorizedException('Session expirée ou invalide')

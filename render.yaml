@@ -1,9 +1,10 @@
 services:
   - type: web
-    name: portfolio-akm-api
+    name: portfolio-akm
     runtime: node
     rootDir: backend
     plan: free
+    healthCheckPath: /sante
     buildCommand: npm ci && npm run build
     startCommand: npm run start:prod
     envVars:
@@ -22,4 +23,6 @@ services:
       - key: SITE_URL
         sync: false
       - key: SECRET_REVALIDATION
+        sync: false
+      - key: SECRET_BFF
         sync: false

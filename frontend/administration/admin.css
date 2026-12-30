@@ -1,7 +1,7 @@
 /* Administration : style plat, mêmes couleurs que le site (clair et sombre) */
 .admin { min-height: 100vh; background: var(--fond); color: var(--texte); font: 16px/1.5 'Instrument Sans', sans-serif; }
 .admin-centre { display: grid; place-items: center; padding: 24px; }
-.admin h1, .admin h3 { margin: 0; font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .02em; }
+.admin h1, .admin h3 { margin: 0; font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .02em; transform: none; }
 .admin-entete { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 18px; padding: 14px 24px; background: var(--fond); border-bottom: 1px solid var(--trait); }
 .admin-entete b { margin-right: auto; font: 22px Anton, sans-serif; text-transform: uppercase; }
 .admin-contenu { max-width: 960px; margin: 0 auto; padding: 28px 24px 80px; }
@@ -34,11 +34,13 @@
 .admin-champ label { font-weight: 700; font-size: 15px; }
 .admin-champ small { color: var(--gris); }
 .admin-champ input:not([type='checkbox']), .admin-champ textarea, .admin-champ select { width: 100%; padding: 11px 14px; font: inherit; color: var(--texte); background: var(--fond); border: 1px solid var(--trait); border-radius: 12px; }
-.admin-champ input:focus, .admin-champ textarea:focus, .admin-champ select:focus { border-color: var(--accent); outline: none; }
+.admin-champ input:focus, .admin-champ textarea:focus, .admin-champ select:focus { border-color: var(--accent); }
 .admin-case { display: flex; align-items: center; gap: 10px; font-weight: 700; }
-.admin-case input { width: 18px; height: 18px; accent-color: var(--accent); }
+.admin-case input { width: 18px; height: 18px; padding: 0; border-radius: 4px; accent-color: var(--accent); }
 .admin-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .admin-televersement { display: grid; gap: 10px; }
+.admin-fichier-cache { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.admin-bouton:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
 .admin-apercu { width: auto; height: auto; max-width: 280px; max-height: 180px; object-fit: cover; border: 1px solid var(--trait); border-radius: 12px; }
 
 .admin-liste, .admin-messages { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }

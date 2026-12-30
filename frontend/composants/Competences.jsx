@@ -29,7 +29,7 @@ export default function Competences({ competences }) {
               <span>{String(rang + 1).padStart(2, '0')}</span>
             </div>
             <div className="puces">
-              {competence.technos.map((nom) => <Techno key={nom} nom={nom} />)}
+              {competence.technos.map((nom, index) => <Techno key={`${nom}-${index}`} nom={nom} />)}
             </div>
           </motion.div>
         ))}

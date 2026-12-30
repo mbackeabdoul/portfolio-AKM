@@ -39,7 +39,7 @@ export const champsProfil = [
   { nom: 'photoPortrait', etiquette: 'Photo de l’accueil', type: 'image', aide: 'Laissez vide pour garder la photo d’origine.' },
   { nom: 'aProposAccroche', etiquette: 'À propos : phrase d’accroche', type: 'texte' },
   { nom: 'aPropos', etiquette: 'À propos : texte', type: 'zone' },
-  { nom: 'photoBureau', etiquette: 'Photo de la section À propos', type: 'image', aide: 'Laissez vide pour garder la photo d’origine.' },
+  { nom: 'photoBureau', etiquette: 'Photo de la section À propos', type: 'image', aide: 'Optionnel : laissez vide pour afficher la section À propos sans image.' },
   { nom: 'stages', etiquette: 'Nombre de stages', type: 'nombre' },
   { nom: 'formations', etiquette: 'Nombre de formations', type: 'nombre' },
   { nom: 'contactTexte', etiquette: 'Phrase de la section Contact', type: 'texte' },

@@ -20,18 +20,33 @@ export default function TableauDeBord() {
   const routeur = useRouter()
   const [ongletActif, setOngletActif] = useState('projets')
   const [nonLus, setNonLus] = useState(0)
+  const [deconnexionEnCours, setDeconnexionEnCours] = useState(false)
 
   useEffect(() => {
-    appeler('messages')
-      .then((liste) => {
-        if (Array.isArray(liste)) setNonLus(liste.filter((message) => !message.lu).length)
+    appeler('messages/compteur')
+      .then((donnees) => {
+        if (typeof donnees?.nonLus === 'number') setNonLus(donnees.nonLus)
       })
-      .catch(() => {})
+      .catch(() => {
+        appeler('messages')
+          .then((liste) => {
+            if (Array.isArray(liste)) setNonLus(liste.filter((message) => !message.lu).length)
+          })
+          .catch(() => {})
+      })
   }, [])
 
   async function deconnecter() {
-    await fetch('/api/deconnexion', { method: 'POST' })
-    routeur.refresh()
+    if (deconnexionEnCours) return
+    setDeconnexionEnCours(true)
+    try {
+      await fetch('/api/deconnexion', { method: 'POST' })
+    } catch {
+      // On rafraîchit quand même pour relire l'état de session
+    } finally {
+      setDeconnexionEnCours(false)
+      routeur.refresh()
+    }
   }
 
   return (
@@ -39,7 +54,7 @@ export default function TableauDeBord() {
       <header className="admin-entete">
         <b>Administration</b>
         <a href="/" target="_blank" rel="noopener noreferrer" className="admin-lien">Voir le site ↗</a>
-        <button className="admin-bouton secondaire" onClick={deconnecter}>Se déconnecter</button>
+        <button className="admin-bouton secondaire" disabled={deconnexionEnCours} onClick={deconnecter}>{deconnexionEnCours ? 'Déconnexion…' : 'Se déconnecter'}</button>
       </header>
       <main className="admin-contenu">
         <div className="admin-onglets" role="tablist">

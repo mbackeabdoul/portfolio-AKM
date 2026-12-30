@@ -7,7 +7,7 @@ export class CreerMessageDto {
   @NettoyerChaine() @IsString() @IsNotEmpty() @MaxLength(3000) message: string
 
   // Champ caché du formulaire : un robot le remplit, une vraie personne ne le voit pas
-  @IsOptional() @IsString() _gotcha?: string
+  @IsOptional() @IsString() @MaxLength(200) _gotcha?: string
 }
 
 export class MarquerLuDto {

@@ -13,8 +13,12 @@ export class AuthentificationService implements OnModuleInit {
   ) {}
 
   onModuleInit() {
-    if (!this.configuration.get<string>('ADMIN_EMAIL') || !this.configuration.get<string>('ADMIN_MOT_DE_PASSE_HASH')) {
+    const email = this.configuration.get<string>('ADMIN_EMAIL')?.trim()
+    const empreinte = this.configuration.get<string>('ADMIN_MOT_DE_PASSE_HASH')?.trim()
+    if (!email || !empreinte) {
       this.journal.warn('ADMIN_EMAIL ou ADMIN_MOT_DE_PASSE_HASH non configuré : la connexion admin sera désactivée.')
+    } else if (!/^\$2[aby]\$\d{2}\$/.test(empreinte)) {
+      this.journal.warn('ADMIN_MOT_DE_PASSE_HASH ne ressemble pas à une empreinte bcrypt valide (vérifiez l’absence d’apostrophes autour).')
     }
   }
 

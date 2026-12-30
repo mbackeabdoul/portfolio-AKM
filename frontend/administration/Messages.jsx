@@ -5,6 +5,7 @@ import { appeler } from '../bibliotheque/appel'
 
 export default function Messages({ surChangementNonLus }) {
   const [messages, setMessages] = useState(null)
+  const [actionEnCours, setActionEnCours] = useState(false)
   const [erreur, setErreur] = useState('')
 
   const charger = useCallback(async () => {
@@ -20,23 +21,31 @@ export default function Messages({ surChangementNonLus }) {
   useEffect(() => { charger() }, [charger])
 
   async function basculerLu(message) {
+    if (actionEnCours) return
     setErreur('')
+    setActionEnCours(true)
     try {
       await appeler(`messages/${message._id}`, { methode: 'PATCH', corps: { lu: !message.lu } })
       await charger()
     } catch (erreurAction) {
       setErreur(erreurAction.message)
+    } finally {
+      setActionEnCours(false)
     }
   }
 
   async function supprimer(message) {
+    if (actionEnCours) return
     if (!window.confirm(`Supprimer le message de ${message.nom} ?`)) return
     setErreur('')
+    setActionEnCours(true)
     try {
       await appeler(`messages/${message._id}`, { methode: 'DELETE' })
       await charger()
     } catch (erreurAction) {
       setErreur(erreurAction.message)
+    } finally {
+      setActionEnCours(false)
     }
   }
 
@@ -56,8 +65,8 @@ export default function Messages({ surChangementNonLus }) {
           </div>
           <p>{message.message}</p>
           <div className="admin-ligne">
-            <button className="admin-bouton secondaire" onClick={() => basculerLu(message)}>{message.lu ? 'Marquer non lu' : 'Marquer lu'}</button>
-            <button className="admin-bouton danger" onClick={() => supprimer(message)}>Supprimer</button>
+            <button className="admin-bouton secondaire" disabled={actionEnCours} onClick={() => basculerLu(message)}>{message.lu ? 'Marquer non lu' : 'Marquer lu'}</button>
+            <button className="admin-bouton danger" disabled={actionEnCours} onClick={() => supprimer(message)}>Supprimer</button>
           </div>
         </li>
       ))}

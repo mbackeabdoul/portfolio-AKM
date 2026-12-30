@@ -19,7 +19,7 @@ function BandeauStack() {
       <div className="defile">
         <motion.div className="rail" animate={{ x: ['0%', '-50%'] }} transition={{ duration: 30, ease: 'linear', repeat: Infinity }}>
           {[...stack, ...stack].map(([fichier, nom, couleur], i) => (
-            <motion.div key={i} className="tech" whileHover={{ y: -6, scale: 1.08 }}>
+            <motion.div key={i} className="tech" aria-hidden={i >= stack.length ? true : undefined} whileHover={{ y: -6, scale: 1.08 }}>
               <i style={{ background: couleur, maskImage: `url(/tech/${fichier}.svg)`, WebkitMaskImage: `url(/tech/${fichier}.svg)` }} />
               {nom}
             </motion.div>

@@ -5,6 +5,7 @@ import { motion, AnimatePresence, useMotionValue, useSpring } from 'motion/react
 import Titre from './Titre'
 import Techno from './Techno'
 import Visuel from './Visuel'
+import { urlSure } from '../bibliotheque/liens'
 
 const STYLES_GROUPES = ['academy', 'stage', 'autre']
 
@@ -19,6 +20,9 @@ function Carte({ projet, numero, styleGroupe }) {
     rx.set(((e.clientY - zone.top) / zone.height - 0.5) * -6)
   }
 
+  const lienDemo = urlSure(projet.lien, { autoriserCheminRelatif: false })
+  const lienCode = urlSure(projet.code, { autoriserCheminRelatif: false })
+
   return (
     <motion.article className="projet" style={{ rotateX: rx, rotateY: ry, transformPerspective: 1000 }} onMouseMove={incliner} onMouseLeave={() => { rx.set(0); ry.set(0) }}>
       <Visuel projet={projet} numero={numero} styleGroupe={styleGroupe} />
@@ -26,14 +30,14 @@ function Carte({ projet, numero, styleGroupe }) {
         <h3>{projet.nom}</h3>
         {projet.type && <p className="sous-titre">{projet.type}</p>}
         {projet.resume && <p className="resume">{projet.resume}</p>}
-        {(projet.points ?? []).length > 0 && <ul>{projet.points.map((point) => <li key={point}>{point}</li>)}</ul>}
+        {(projet.points ?? []).length > 0 && <ul>{projet.points.map((point, index) => <li key={`${point}-${index}`}>{point}</li>)}</ul>}
         {(projet.technos ?? []).length > 0 && (
-          <div className="puces">{projet.technos.map((nom) => <Techno key={nom} nom={nom} petite />)}</div>
+          <div className="puces">{projet.technos.map((nom, index) => <Techno key={`${nom}-${index}`} nom={nom} petite />)}</div>
         )}
-        {(projet.lien || projet.code) && (
+        {(lienDemo || lienCode) && (
           <div className="liens-projet">
-            {projet.lien && <a href={projet.lien} target="_blank" rel="noopener noreferrer">Voir la démo ↗</a>}
-            {projet.code && <a href={projet.code} target="_blank" rel="noopener noreferrer">Code source ↗</a>}
+            {lienDemo && <a href={lienDemo} target="_blank" rel="noopener noreferrer">Voir la démo ↗</a>}
+            {lienCode && <a href={lienCode} target="_blank" rel="noopener noreferrer">Code source ↗</a>}
           </div>
         )}
       </div>

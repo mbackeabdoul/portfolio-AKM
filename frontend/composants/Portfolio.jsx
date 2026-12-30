@@ -12,6 +12,7 @@ import RetourHaut from './RetourHaut'
 import Titre from './Titre'
 import PhotoParallaxe from './PhotoParallaxe'
 import { optimiser } from '../bibliotheque/images'
+import { urlSure } from '../bibliotheque/liens'
 
 // Formate un numéro pour tel: sans doubler l'indicatif +221
 function lienTelephone(telephone) {
@@ -25,11 +26,14 @@ function lienTelephone(telephone) {
 // Construit la liste des coordonnées : une ligne n'apparaît que si l'information est remplie
 function listerCoordonnees(profil) {
   const coordonnees = []
+  const github = urlSure(profil.github, { autoriserCheminRelatif: false })
+  const linkedin = urlSure(profil.linkedin, { autoriserCheminRelatif: false })
+  const cv = urlSure(profil.cv, { autoriserCheminRelatif: true })
   if (profil.email) coordonnees.push(['E-mail', profil.email, 'mailto:' + profil.email])
   if (profil.telephone) coordonnees.push(['Téléphone', profil.telephone, lienTelephone(profil.telephone)])
-  if (profil.github) coordonnees.push(['GitHub', profil.github.replace(/^https?:\/\/(www\.)?github\.com\//, ''), profil.github])
-  if (profil.linkedin) coordonnees.push(['LinkedIn', profil.nom, profil.linkedin])
-  if (profil.cv) coordonnees.push(['CV', 'Télécharger (PDF)', profil.cv])
+  if (github) coordonnees.push(['GitHub', github.replace(/^https?:\/\/(www\.)?github\.com\//, ''), github])
+  if (linkedin) coordonnees.push(['LinkedIn', profil.nom, linkedin])
+  if (cv) coordonnees.push(['CV', 'Télécharger (PDF)', cv])
   return coordonnees
 }
 
@@ -37,7 +41,8 @@ export default function Portfolio({ contenu }) {
   const { profil, projets, competences } = contenu
   const { scrollYProgress } = useScroll()
   const coordonnees = listerCoordonnees(profil)
-  const photoPersonnelle = profil.photoBureau ? optimiser(profil.photoBureau, 1000) : ''
+  const bureauValide = urlSure(profil.photoBureau, { autoriserCheminRelatif: true })
+  const photoPersonnelle = bureauValide ? optimiser(bureauValide, 1000) : ''
 
   return (
     <MotionConfig reducedMotion="user">
@@ -45,6 +50,7 @@ export default function Portfolio({ contenu }) {
       <Navigation cv={profil.cv} />
       <Accueil profil={profil} />
 
+      <main id="contenu">
       <section id="apropos">
         <div className="apropos-grille">
           <Apparition direction="gauche" className="apropos-principal">
@@ -93,6 +99,7 @@ export default function Portfolio({ contenu }) {
 
       <Competences competences={competences} />
       <Projets projets={projets} />
+      </main>
 
       <footer id="contact">
         <div className="contact-grille">

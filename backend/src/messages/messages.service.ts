@@ -15,7 +15,12 @@ export class MessagesService {
   }
 
   lister() {
-    return this.messageModele.find().sort({ createdAt: -1 }).lean().exec()
+    return this.messageModele.find().sort({ createdAt: -1 }).limit(500).lean().exec()
+  }
+
+  async compterNonLus() {
+    const nonLus = await this.messageModele.countDocuments({ lu: false }).exec()
+    return { nonLus }
   }
 
   async marquerLu(identifiant: string, lu: boolean) {

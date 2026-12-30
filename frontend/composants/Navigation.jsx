@@ -2,12 +2,13 @@
 
 import { useState, useEffect } from 'react'
 import { motion } from 'motion/react'
-import { liens } from '../bibliotheque/liens'
+import { liens, urlSure } from '../bibliotheque/liens'
 
 export default function Navigation({ cv }) {
   const [theme, setTheme] = useState('sombre')
   const [menuOuvert, setMenuOuvert] = useState(false)
   const [sectionActive, setSectionActive] = useState('accueil')
+  const lienCv = urlSure(cv, { autoriserCheminRelatif: true })
 
   // Reprend le thème choisi lors d'une visite précédente
   useEffect(() => {
@@ -39,6 +40,15 @@ export default function Navigation({ cv }) {
     return () => observateur.disconnect()
   }, [])
 
+  useEffect(() => {
+    if (!menuOuvert) return
+    function surTouche(e) {
+      if (e.key === 'Escape') setMenuOuvert(false)
+    }
+    window.addEventListener('keydown', surTouche)
+    return () => window.removeEventListener('keydown', surTouche)
+  }, [menuOuvert])
+
   return (
     <nav>
       <a className="logo" href="#accueil" aria-label="Retour à l'accueil">AKM<b>&gt;_</b></a>
@@ -50,12 +60,12 @@ export default function Navigation({ cv }) {
           </a>
         ))}
       </div>
-      {cv && (
+      {lienCv && (
         <a
           className="pilule cv"
-          href={cv}
+          href={lienCv}
           download="CV-Abdoul-Khoudoss-Mbacke.pdf"
-          {...(cv.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          {...(lienCv.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
         >
           Télécharger CV ↓
         </a>

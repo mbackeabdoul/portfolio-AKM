@@ -20,3 +20,4 @@ export class Projet {
 
 export type ProjetDocument = HydratedDocument<Projet>
 export const ProjetSchema = SchemaFactory.createForClass(Projet)
+ProjetSchema.index({ publie: 1, ordre: 1, createdAt: 1 })

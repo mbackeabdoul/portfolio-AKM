@@ -11,10 +11,14 @@ async function sessionValide() {
   const jeton = (await cookies()).get('jeton')?.value
   if (!jeton) return false
   try {
+    const entetes = { authorization: `Bearer ${jeton}` }
+    const secretBff = process.env.SECRET_BFF?.trim()
+    if (secretBff) entetes['x-bff-secret'] = secretBff
+
     const reponse = await fetch(`${ADRESSE_API}/authentification/moi`, {
-      headers: { authorization: `Bearer ${jeton}` },
+      headers: entetes,
       cache: 'no-store',
-      signal: AbortSignal.timeout(15_000),
+      signal: AbortSignal.timeout(40_000),
     })
     return reponse.ok
   } catch {

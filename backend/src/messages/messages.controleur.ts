@@ -16,6 +16,12 @@ export class MessagesControleur {
   }
 
   @UseGuards(GardeJwt)
+  @Get('compteur')
+  compterNonLus() {
+    return this.messagesService.compterNonLus()
+  }
+
+  @UseGuards(GardeJwt)
   @Get()
   lister() {
     return this.messagesService.lister()

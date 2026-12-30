@@ -9,6 +9,7 @@ export default function GestionListe({ configuration }) {
   const { chemin, nouveau, champs, valeursParDefaut, nomElement, detailElement } = configuration
   const [elements, setElements] = useState(null)
   const [elementEnEdition, setElementEnEdition] = useState(null) // null, 'nouveau' ou un élément
+  const [actionEnCours, setActionEnCours] = useState(false)
   const [erreur, setErreur] = useState('')
 
   const charger = useCallback(async () => {
@@ -29,23 +30,29 @@ export default function GestionListe({ configuration }) {
   }
 
   async function supprimer(element) {
+    if (actionEnCours) return
     if (!window.confirm(`Supprimer « ${nomElement(element)} » ? Cette action est définitive.`)) return
     setErreur('')
+    setActionEnCours(true)
     try {
       await appeler(`${chemin}/${element._id}`, { methode: 'DELETE' })
       await charger()
     } catch (erreurSuppression) {
       setErreur(erreurSuppression.message)
+    } finally {
+      setActionEnCours(false)
     }
   }
 
   // Échange la position de l'élément avec son voisin, puis renumérote 1, 2, 3...
   async function deplacer(rang, sens) {
+    if (actionEnCours) return
     const nouvelOrdre = [...elements]
     const voisin = rang + sens
     if (voisin < 0 || voisin >= nouvelOrdre.length) return
     ;[nouvelOrdre[rang], nouvelOrdre[voisin]] = [nouvelOrdre[voisin], nouvelOrdre[rang]]
     setErreur('')
+    setActionEnCours(true)
     try {
       for (const [position, element] of nouvelOrdre.entries()) {
         if (element.ordre !== position + 1) await appeler(`${chemin}/${element._id}`, { methode: 'PATCH', corps: { ordre: position + 1 } })
@@ -53,6 +60,8 @@ export default function GestionListe({ configuration }) {
       await charger()
     } catch (erreurDeplacement) {
       setErreur(erreurDeplacement.message)
+    } finally {
+      setActionEnCours(false)
     }
   }
 
@@ -91,10 +100,10 @@ export default function GestionListe({ configuration }) {
               <span>{detailElement(element)}</span>
             </div>
             <div className="admin-actions">
-              <button className="admin-icone" aria-label="Monter" disabled={rang === 0} onClick={() => deplacer(rang, -1)}>↑</button>
-              <button className="admin-icone" aria-label="Descendre" disabled={rang === elements.length - 1} onClick={() => deplacer(rang, 1)}>↓</button>
-              <button className="admin-bouton secondaire" onClick={() => setElementEnEdition(element)}>Modifier</button>
-              <button className="admin-bouton danger" onClick={() => supprimer(element)}>Supprimer</button>
+              <button className="admin-icone" aria-label="Monter" disabled={actionEnCours || rang === 0} onClick={() => deplacer(rang, -1)}>↑</button>
+              <button className="admin-icone" aria-label="Descendre" disabled={actionEnCours || rang === elements.length - 1} onClick={() => deplacer(rang, 1)}>↓</button>
+              <button className="admin-bouton secondaire" disabled={actionEnCours} onClick={() => setElementEnEdition(element)}>Modifier</button>
+              <button className="admin-bouton danger" disabled={actionEnCours} onClick={() => supprimer(element)}>Supprimer</button>
             </div>
           </li>
         ))}

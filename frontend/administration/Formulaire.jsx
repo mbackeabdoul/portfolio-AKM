@@ -59,7 +59,7 @@ function ChampTeleversement({ champ, valeur, surChangement }) {
       <div className="admin-ligne">
         <label className="admin-bouton">
           {envoiEnCours ? 'Envoi…' : valeur ? 'Remplacer' : estImage ? 'Choisir une image' : 'Choisir un PDF'}
-          <input type="file" hidden accept={estImage ? 'image/jpeg,image/png,image/webp,image/gif' : 'application/pdf'} onChange={envoyer} disabled={envoiEnCours} />
+          <input type="file" className="admin-fichier-cache" accept={estImage ? 'image/jpeg,image/png,image/webp,image/gif' : 'application/pdf'} onChange={envoyer} disabled={envoiEnCours} />
         </label>
         {valeur && <button type="button" className="admin-bouton secondaire" onClick={() => surChangement('')}>Retirer</button>}
       </div>

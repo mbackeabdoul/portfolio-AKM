@@ -12,6 +12,7 @@ async function demarrer() {
   application.set('trust proxy', 1)
   application.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }))
   application.useGlobalFilters(new FiltreValidationMongoose())
+  application.enableShutdownHooks()
   const port = process.env.PORT ?? 3001
   await application.listen(port)
   console.log(`API du portfolio démarrée sur http://localhost:${port}`)

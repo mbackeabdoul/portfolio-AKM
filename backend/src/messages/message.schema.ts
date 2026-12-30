@@ -11,3 +11,5 @@ export class Message {
 
 export type MessageDocument = HydratedDocument<Message>
 export const MessageSchema = SchemaFactory.createForClass(Message)
+MessageSchema.index({ createdAt: -1 })
+MessageSchema.index({ lu: 1 })

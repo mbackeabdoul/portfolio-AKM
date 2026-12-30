@@ -1,5 +1,6 @@
 import Portfolio from '../composants/Portfolio'
 import { chargerContenu } from '../bibliotheque/contenu'
+import { urlAbsolueSure, urlSure } from '../bibliotheque/liens'
 import { urlSite } from '../bibliotheque/site'
 
 // Filet de sécurité : même sans « revalidation », la page est relue au plus tard après une minute
@@ -12,7 +13,7 @@ export async function generateMetadata() {
   const description =
     profil?.accroche?.replaceAll('**', '') ||
     'Portfolio d’Abdoul Khoudoss Mbacké, développeur full stack web et mobile à Dakar (Sénégal).'
-  const image = profil?.photoPortrait || '/img/moi.webp'
+  const image = urlSure(profil?.photoPortrait, { autoriserCheminRelatif: true }) || '/img/moi.webp'
 
   return {
     title: titre,
@@ -49,22 +50,22 @@ export async function generateMetadata() {
 export default async function Page() {
   const contenu = await chargerContenu()
   const profil = contenu?.profil
-  const image = profil?.photoPortrait || '/img/moi.webp'
+  const image = urlSure(profil?.photoPortrait, { autoriserCheminRelatif: true }) || '/img/moi.webp'
   const donneesStructurees = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: profil?.nom || 'Abdoul Khoudoss Mbacké',
     jobTitle: 'Développeur full stack web et mobile',
     url: urlSite,
-    image: new URL(image, urlSite).href,
+    image: urlAbsolueSure(image, urlSite, '/img/moi.webp'),
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Dakar',
       addressCountry: 'SN',
     },
-    sameAs: [profil?.github, profil?.linkedin].filter(
-      (lien) => typeof lien === 'string' && lien.startsWith('https://'),
-    ),
+    sameAs: [profil?.github, profil?.linkedin]
+      .map((lien) => urlSure(lien, { autoriserCheminRelatif: false }))
+      .filter(Boolean),
   }
 
   return (

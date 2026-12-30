@@ -4,6 +4,7 @@ import { motion, useMotionValue, useSpring, useTransform } from 'motion/react'
 import BandeauStack from './BandeauStack'
 import { avecGras } from '../bibliotheque/gras'
 import { optimiser } from '../bibliotheque/images'
+import { urlSure } from '../bibliotheque/liens'
 
 export default function Accueil({ profil }) {
   const x = useSpring(useMotionValue(0), { stiffness: 80 })
@@ -46,7 +47,17 @@ export default function Accueil({ profil }) {
         <div className="hero-image">
           <div className="ivoire" />
           <motion.div className="forme" style={{ x: xForme }} animate={{ rotate: [0, 6, 0], y: [0, -14, 0] }} transition={{ duration: 8, repeat: Infinity }} />
-          <motion.img src={profil.photoPortrait ? optimiser(profil.photoPortrait, 1000) : '/img/moi.webp'} alt={profil.nom} style={{ x, y }} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} />
+          <motion.img
+            src={(() => {
+              const photo = urlSure(profil.photoPortrait, { autoriserCheminRelatif: true })
+              return photo ? optimiser(photo, 1000) : '/img/moi.webp'
+            })()}
+            alt={profil.nom}
+            style={{ x, y }}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1 }}
+          />
           <p className="manuscrit">
             {(profil.mantra ?? []).map((mot, rang) => (
               <motion.span key={`${mot}-${rang}`} style={{ display: 'block' }} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.2 + rang * 0.35 }}>{mot}</motion.span>

@@ -19,7 +19,7 @@ export class ProfilService {
   async enregistrer(donnees: ModifierProfilDto) {
     // upsert : crée le profil la première fois, le met à jour ensuite
     const profilEnregistre = await this.profilModele
-      .findOneAndUpdate({}, donnees, { new: true, upsert: true, setDefaultsOnInsert: true, runValidators: true })
+      .findOneAndUpdate({}, { $set: donnees }, { new: true, upsert: true, setDefaultsOnInsert: true, runValidators: true })
       .lean()
       .exec()
     await this.revalidation.declencher()

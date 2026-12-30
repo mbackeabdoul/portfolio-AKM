@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'motion/react'
 const messagesEtat = {
   envoi: 'Envoi en cours…',
   reussi: 'Merci ! Votre message est bien parti.',
+  limite: 'Trop de messages envoyés : réessayez dans une minute.',
   echec: 'Oups, l’envoi a échoué. Écrivez-moi directement par e-mail.',
 }
 
@@ -23,6 +24,10 @@ export default function Contact() {
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(saisie),
       })
+      if (reponse.status === 429) {
+        setEtat('limite')
+        return
+      }
       if (!reponse.ok) throw new Error('envoi refusé')
       formulaire.reset()
       setEtat('reussi')
@@ -43,7 +48,7 @@ export default function Contact() {
       <div aria-live="polite">
         <AnimatePresence>
           {messagesEtat[etat] && (
-            <motion.p key={etat} className={'statut ' + etat} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+            <motion.p key={etat} className={'statut ' + (etat === 'limite' ? 'echec' : etat)} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
               {messagesEtat[etat]}
             </motion.p>
           )}

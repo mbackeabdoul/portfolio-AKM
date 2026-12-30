@@ -23,7 +23,7 @@ export abstract class ServiceCrud {
   async modifier(identifiant: string, donnees: object) {
     this.verifierIdentifiant(identifiant)
     const elementModifie = await this.modele
-      .findByIdAndUpdate(identifiant, donnees, { new: true, runValidators: true })
+      .findByIdAndUpdate(identifiant, { $set: donnees }, { new: true, runValidators: true })
       .lean()
       .exec()
     if (!elementModifie) throw new NotFoundException(`${this.nomElement} introuvable`)

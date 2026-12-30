@@ -1,13 +1,15 @@
 import Transfert from './Transfert'
 import { optimiser } from '../bibliotheque/images'
+import { urlSure } from '../bibliotheque/liens'
 
 // Haut de la carte : capture si elle existe, animation de transfert si choisie, sinon bandeau avec le numéro
 export default function Visuel({ projet, numero, styleGroupe }) {
   const groupe = projet.groupe?.trim()
-  if (projet.image) {
+  const imageSure = urlSure(projet.image, { autoriserCheminRelatif: true })
+  if (imageSure) {
     return (
       <div className="visuel capture">
-        <img src={optimiser(projet.image, 900)} alt={`Capture du projet ${projet.nom}`} loading="lazy" />
+        <img src={optimiser(imageSure, 900)} alt={`Capture du projet ${projet.nom}`} loading="lazy" />
         {groupe && <span className="pastille">{groupe}</span>}
       </div>
     )

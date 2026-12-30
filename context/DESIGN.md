@@ -47,7 +47,7 @@ Ce document permet de **refaire entièrement le design du portfolio** (à partir
 | `linkedin` | `string` | URL `https://...` |
 | `cv` | `string` | URL Cloudinary ou `/cv.pdf` par défaut |
 | `photoPortrait` | `string` | URL Cloudinary si définie, sinon fallback `/img/moi.webp` |
-| `photoBureau` | `string` | URL Cloudinary si définie, sinon fallback `/img/bureau.jpg` |
+| `photoBureau` | `string` | Optionnel (URL Cloudinary si définie ; vide par défaut : pas d'image affichée dans *À propos*) |
 
 ### `contenu.projets` (tableau trié par `ordre`)
 | Champ | Type | Notes |
@@ -111,6 +111,6 @@ Le propriétaire trouve que le design actuel ressemble encore trop à un site g�
    - Mettre en valeur de **vraies captures d'écran** des projets (téléversées via `/admin` sur Cloudinary) plutôt que des illustrations/animations abstraites.
    - Préserver la sobriété et l'authenticité du ton éditorial (parcours *ndongo daara* → Sonatel Academy P8 → développeur full stack à Dakar).
 4. **Sécurité & qualité à vérifier après toute refonte** :
-   - Tous les liens externes issus de la base (`github`, `linkedin`, `lien`, `code`, `cv`) doivent être validés (`https://` ou chemin relatif sûr `/...`) — utiliser `frontend/bibliotheque/liens.js`.
+   - Tous les liens externes issus de la base (`github`, `linkedin`, `lien`, `code`, `cv`) doivent être validés (`https://` ou chemin relatif sûr `/...`) — utiliser `urlSure` dans `frontend/bibliotheque/liens.js`.
    - Vérifier que `/admin` reste visuellement intact et fonctionnel (les styles de `globals.css` ne doivent pas écraser `admin.css`).
    - Tester en mobile (`375px`), tablette et desktop, puis exécuter `npm run build` dans `frontend/` et vérifier les balises SEO (`canonical`, `og:*`, JSON-LD, `/robots.txt`, `/sitemap.xml`, `noindex` sur `/admin` et 404).
