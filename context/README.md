@@ -41,6 +41,7 @@ portfolio-complet/
 2. [DEPLOIEMENT.md](./DEPLOIEMENT.md) — Configuration complète MongoDB Atlas, Render, Netlify, Cloudinary, variables d'environnement et guide de dépannage.
 3. [SEO.md](./SEO.md) — Métadonnées, Open Graph, Twitter Card, JSON-LD `Person`, `robots.txt`, `sitemap.xml` et Google Search Console.
 4. [CONTENU.md](./CONTENU.md) — Positionnement éditorial, collections MongoDB, gestion via `/admin` et réinitialisation via `npm run graine`.
+5. [DESIGN.md](./DESIGN.md) — Guide de refonte visuelle pour tout futur agent (zones modifiables vs intouchables, contrat exact des données `contenu`, formulaire contact, règles anti-« effet IA »).
 
 ## Commandes essentielles (développement local)
 
