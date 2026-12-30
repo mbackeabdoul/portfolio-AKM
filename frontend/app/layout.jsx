@@ -40,9 +40,9 @@ export const metadata = {
     description: descriptionParDefaut,
     images: ['/img/moi.webp'],
   },
-  ...(process.env.GOOGLE_SITE_VERIFICATION
-    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
-    : {}),
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || 'h5iG9QcnBxQUaUDMe82SXrnEet_w6nHfxfMbicb2GB8',
+  },
 }
 
 export const viewport = { themeColor: '#0b0f0e' }
