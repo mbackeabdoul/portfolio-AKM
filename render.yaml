@@ -2,7 +2,7 @@ services:
   - type: web
     name: portfolio-akm-api
     runtime: node
-    rootDir: api
+    rootDir: backend
     plan: free
     buildCommand: npm ci && npm run build
     startCommand: npm run start:prod

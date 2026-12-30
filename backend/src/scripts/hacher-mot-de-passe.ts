@@ -8,6 +8,6 @@ if (!motDePasse || motDePasse.length < 10) {
 }
 
 hash(motDePasse, 12).then((empreinte) => {
-  console.log('\nCollez cette ligne dans le fichier api/.env :\n')
+  console.log('\nCollez cette ligne dans le fichier backend/.env :\n')
   console.log(`ADMIN_MOT_DE_PASSE_HASH='${empreinte}'\n`)
 })
