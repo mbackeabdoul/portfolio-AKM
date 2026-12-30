@@ -59,10 +59,21 @@ export default function Navigation({ cv }) {
             {sectionActive === id && <motion.span layoutId="souligne" className="souligne" />}
           </a>
         ))}
+        {lienCv && (
+          <a
+            className="pilule cv-mobile"
+            href={lienCv}
+            download="CV-Abdoul-Khoudoss-Mbacke.pdf"
+            onClick={() => setMenuOuvert(false)}
+            {...(lienCv.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >
+            Télécharger CV ↓
+          </a>
+        )}
       </div>
       {lienCv && (
         <a
-          className="pilule cv"
+          className="pilule cv-desktop"
           href={lienCv}
           download="CV-Abdoul-Khoudoss-Mbacke.pdf"
           {...(lienCv.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}

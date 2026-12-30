@@ -78,10 +78,14 @@ nav { position: sticky; top: 0; z-index: 9; background: var(--fond); }
 nav .liens a { position: relative; }
 .souligne { position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--accent); border-radius: 2px; }
 .burger { display: none; }
+.cv-mobile { display: none; }
 @media (max-width: 860px) {
+  nav { gap: 10px; }
   .burger { display: inline-block; }
-  nav .pilule:not(.burger):not(.cv) { margin-left: auto; }
-  nav .liens { display: none; flex: 1 1 100%; flex-direction: column; align-items: flex-start; gap: 14px; order: 5; padding: 8px 0; }
+  .cv-desktop { display: none; }
+  .cv-mobile { display: inline-block; margin-top: 6px; }
+  nav > .pilule:not(.burger):not(.cv-desktop) { margin-left: auto; }
+  nav .liens { display: none; flex: 1 1 100%; flex-direction: column; align-items: flex-start; gap: 14px; order: 5; padding: 12px 0 8px; }
   nav .liens.ouvert { display: flex; animation: descend .3s ease; }
 
 }
@@ -110,7 +114,7 @@ input:focus, textarea:focus { border-color: var(--accent); }
 }
 
 @media (max-width: 700px) { .barre > b { display: none; } }
-nav .pilule.cv { white-space: nowrap; }
+nav .pilule.cv-desktop, nav .pilule.cv-mobile { white-space: nowrap; }
 
 /* ================= À propos ================= */
 .deux { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: center; }

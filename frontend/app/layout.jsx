@@ -1,4 +1,5 @@
 import './globals.css'
+import EnregistrerPwa from '../composants/EnregistrerPwa'
 import { urlSite } from '../bibliotheque/site'
 
 const titreParDefaut = 'Abdoul Khoudoss Mbacké — Développeur web et mobile'
@@ -43,6 +44,18 @@ export const metadata = {
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION || 'h5iG9QcnBxQUaUDMe82SXrnEet_w6nHfxfMbicb2GB8',
   },
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    apple: '/icons/apple-touch-icon.png',
+  },
+  appleWebApp: {
+    capable: true,
+    title: 'AKM',
+    statusBarStyle: 'black',
+  },
 }
 
 export const viewport = { themeColor: '#0b0f0e' }
@@ -59,7 +72,10 @@ export default function Layout({ children }) {
         <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=Instrument+Sans:wght@400;700&display=swap" rel="stylesheet" />
         <script dangerouslySetInnerHTML={{ __html: scriptTheme }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <EnregistrerPwa />
+        {children}
+      </body>
     </html>
   )
 }
