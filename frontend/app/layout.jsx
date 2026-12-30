@@ -1,8 +1,48 @@
 import './globals.css'
+import { urlSite } from '../bibliotheque/site'
+
+const titreParDefaut = 'Abdoul Khoudoss Mbacké — Développeur web et mobile'
+const descriptionParDefaut =
+  'Portfolio d’Abdoul Khoudoss Mbacké, développeur full stack web et mobile à Dakar (Sénégal) : projets, compétences, parcours et contact.'
 
 export const metadata = {
-  title: 'Portfolio — Développeur web et mobile',
-  description: 'Portfolio d’un développeur web et mobile à Dakar : projets, compétences, parcours et contact.',
+  metadataBase: new URL(urlSite),
+  title: titreParDefaut,
+  description: descriptionParDefaut,
+  keywords: [
+    'Abdoul Khoudoss Mbacké',
+    'Abdou Khoudoss Mbacké',
+    'développeur web Dakar',
+    'développeur mobile Dakar',
+    'développeur full stack Sénégal',
+    'Next.js',
+    'NestJS',
+    'React',
+    'Laravel',
+    'Flutter',
+    'Sonatel Academy',
+    'portfolio',
+  ],
+  authors: [{ name: 'Abdoul Khoudoss Mbacké', url: urlSite }],
+  creator: 'Abdoul Khoudoss Mbacké',
+  openGraph: {
+    type: 'website',
+    locale: 'fr_SN',
+    url: urlSite,
+    siteName: 'Abdoul Khoudoss Mbacké — Portfolio',
+    title: titreParDefaut,
+    description: descriptionParDefaut,
+    images: [{ url: '/img/moi.webp', alt: titreParDefaut }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: titreParDefaut,
+    description: descriptionParDefaut,
+    images: ['/img/moi.webp'],
+  },
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
 }
 
 export const viewport = { themeColor: '#0b0f0e' }
