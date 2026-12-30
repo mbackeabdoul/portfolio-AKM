@@ -43,3 +43,41 @@ export function urlAbsolueSure(valeur, base, secours = '/img/moi.webp') {
     return new URL(secours, 'https://abdoulkhoudoss.netlify.app').href
   }
 }
+
+// Normalise un numéro de téléphone en chiffres internationaux (sans "+"), avec indicatif Sénégal (+221) par défaut
+export function normaliserTelephone(telephone) {
+  if (typeof telephone !== 'string') return ''
+  const brut = telephone.trim()
+  if (!brut) return ''
+
+  const sansSeparateurs = brut.replace(/[\s.()-]/g, '')
+  let chiffres = ''
+  if (sansSeparateurs.startsWith('+')) {
+    chiffres = sansSeparateurs.slice(1)
+  } else if (sansSeparateurs.startsWith('00')) {
+    chiffres = sansSeparateurs.slice(2)
+  } else if (sansSeparateurs.startsWith('221') && sansSeparateurs.length > 9) {
+    chiffres = sansSeparateurs
+  } else {
+    chiffres = `221${sansSeparateurs}`
+  }
+
+  if (!/^\d{8,15}$/.test(chiffres)) return ''
+  return chiffres
+}
+
+// Formate un numéro pour tel: sans doubler l'indicatif +221
+export function lienTelephone(telephone) {
+  const chiffres = normaliserTelephone(telephone)
+  return chiffres ? `tel:+${chiffres}` : ''
+}
+
+// Construit un lien direct WhatsApp (https://wa.me/...) avec message pré-rempli optionnel
+export function lienWhatsapp(telephone, message = '') {
+  const chiffres = normaliserTelephone(telephone)
+  if (!chiffres) return ''
+  const texte = typeof message === 'string' ? message.trim() : ''
+  return texte
+    ? `https://wa.me/${chiffres}?text=${encodeURIComponent(texte)}`
+    : `https://wa.me/${chiffres}`
+}

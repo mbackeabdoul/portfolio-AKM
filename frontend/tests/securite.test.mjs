@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { urlSure, urlAbsolueSure } from '../bibliotheque/liens.js'
+import { urlSure, urlAbsolueSure, lienTelephone, lienWhatsapp } from '../bibliotheque/liens.js'
 import { optimiser } from '../bibliotheque/images.js'
 import { appliquerEntetesBff, memeOrigine } from '../bibliotheque/securite-bff.js'
 
@@ -33,6 +33,19 @@ describe('Validation des URLs côté frontend (liens.js)', () => {
       urlAbsolueSure('https://res.cloudinary.com/demo/image/upload/v1/a.webp', 'https://abdoulkhoudoss.netlify.app'),
       'https://res.cloudinary.com/demo/image/upload/v1/a.webp',
     )
+  })
+
+  it('formate correctement les liens téléphone et WhatsApp', () => {
+    assert.equal(lienTelephone('78 54 39 090'), 'tel:+221785439090')
+    assert.equal(lienTelephone('+221 78 54 39 090'), 'tel:+221785439090')
+    assert.equal(lienTelephone('00221-78-543-90-90'), 'tel:+221785439090')
+    assert.equal(lienTelephone('abc'), '')
+    assert.equal(lienWhatsapp('78 54 39 090'), 'https://wa.me/221785439090')
+    assert.equal(
+      lienWhatsapp('78 54 39 090', 'Bonjour !'),
+      'https://wa.me/221785439090?text=Bonjour%20!',
+    )
+    assert.equal(lienWhatsapp(''), '')
   })
 })
 

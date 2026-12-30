@@ -9,28 +9,22 @@ import Competences from './Competences'
 import Projets from './Projets'
 import Contact from './Contact'
 import RetourHaut from './RetourHaut'
+import BoutonWhatsapp from './BoutonWhatsapp'
 import Titre from './Titre'
 import PhotoParallaxe from './PhotoParallaxe'
 import { optimiser } from '../bibliotheque/images'
-import { urlSure } from '../bibliotheque/liens'
-
-// Formate un numéro pour tel: sans doubler l'indicatif +221
-function lienTelephone(telephone) {
-  const propre = telephone.replace(/[\s.-]/g, '')
-  if (propre.startsWith('+')) return `tel:${propre}`
-  if (propre.startsWith('00')) return `tel:+${propre.slice(2)}`
-  if (propre.startsWith('221') && propre.length > 9) return `tel:+${propre}`
-  return `tel:+221${propre}`
-}
+import { lienTelephone, lienWhatsapp, urlSure } from '../bibliotheque/liens'
 
 // Construit la liste des coordonnées : une ligne n'apparaît que si l'information est remplie
-function listerCoordonnees(profil) {
+function listerCoordonnees(profil, whatsapp) {
   const coordonnees = []
   const github = urlSure(profil.github, { autoriserCheminRelatif: false })
   const linkedin = urlSure(profil.linkedin, { autoriserCheminRelatif: false })
   const cv = urlSure(profil.cv, { autoriserCheminRelatif: true })
+  const telephone = lienTelephone(profil.telephone)
   if (profil.email) coordonnees.push(['E-mail', profil.email, 'mailto:' + profil.email])
-  if (profil.telephone) coordonnees.push(['Téléphone', profil.telephone, lienTelephone(profil.telephone)])
+  if (whatsapp) coordonnees.push(['WhatsApp', 'Envoyer un message direct', whatsapp])
+  if (telephone) coordonnees.push(['Téléphone', profil.telephone, telephone])
   if (github) coordonnees.push(['GitHub', github.replace(/^https?:\/\/(www\.)?github\.com\//, ''), github])
   if (linkedin) coordonnees.push(['LinkedIn', profil.nom, linkedin])
   if (cv) coordonnees.push(['CV', 'Télécharger (PDF)', cv])
@@ -40,14 +34,16 @@ function listerCoordonnees(profil) {
 export default function Portfolio({ contenu }) {
   const { profil, projets, competences } = contenu
   const { scrollYProgress } = useScroll()
-  const coordonnees = listerCoordonnees(profil)
+  const messageWhatsapp = `Bonjour ${profil.nom || 'Abdoul Khoudoss'}, je vous contacte depuis votre portfolio.`
+  const whatsapp = lienWhatsapp(profil.telephone, messageWhatsapp)
+  const coordonnees = listerCoordonnees(profil, whatsapp)
   const bureauValide = urlSure(profil.photoBureau, { autoriserCheminRelatif: true })
   const photoPersonnelle = bureauValide ? optimiser(bureauValide, 1000) : ''
 
   return (
     <MotionConfig reducedMotion="user">
       <motion.div className="chemin" style={{ scaleX: scrollYProgress }} />
-      <Navigation cv={profil.cv} />
+      <Navigation cv={profil.cv} whatsapp={whatsapp} />
       <Accueil profil={profil} />
 
       <main id="contenu">
@@ -125,6 +121,7 @@ export default function Portfolio({ contenu }) {
         <p className="pied">© {new Date().getFullYear()} {profil.nom} · Dakar, Sénégal</p>
       </footer>
 
+      <BoutonWhatsapp lien={whatsapp} />
       <RetourHaut />
     </MotionConfig>
   )

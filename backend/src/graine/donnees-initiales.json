@@ -45,7 +45,7 @@
       ],
       "image": "",
       "lien": "",
-      "code": "",
+      "code": "https://github.com/mbackeabdoul/TINGMA",
       "animation": "transfert",
       "vedette": true,
       "publie": true
@@ -69,7 +69,7 @@
       ],
       "image": "",
       "lien": "",
-      "code": "",
+      "code": "https://github.com/mbackeabdoul/reservation-salles",
       "animation": "",
       "vedette": false,
       "publie": true
@@ -92,7 +92,7 @@
       ],
       "image": "",
       "lien": "",
-      "code": "",
+      "code": "https://github.com/mbackeabdoul/Kaay_jang",
       "animation": "",
       "vedette": false,
       "publie": true
@@ -134,8 +134,8 @@
         "Laravel"
       ],
       "image": "",
-      "lien": "",
-      "code": "",
+      "lien": "https://e-senegal-2.onrender.com",
+      "code": "https://gitlab.com/esenegal/e-senegal",
       "animation": "",
       "vedette": false,
       "publie": true
@@ -176,8 +176,8 @@
         "Node.js"
       ],
       "image": "",
-      "lien": "",
-      "code": "",
+      "lien": "https://nioudemvoyage.netlify.app",
+      "code": "https://github.com/mbackeabdoul/Nu-dem-front",
       "animation": "",
       "vedette": false,
       "publie": true
@@ -198,7 +198,7 @@
       ],
       "image": "",
       "lien": "",
-      "code": "",
+      "code": "https://github.com/mbackeabdoul/clothstore-ecommerce",
       "animation": "",
       "vedette": false,
       "publie": true
